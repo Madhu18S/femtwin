@@ -9,6 +9,48 @@ export interface HealthStatus {
   status: string;
 }
 
+export interface AuthUser {
+  id: string;
+  /** @nullable */
+  email: string | null;
+  /** @nullable */
+  firstName: string | null;
+  /** @nullable */
+  lastName: string | null;
+  /** @nullable */
+  profileImageUrl: string | null;
+}
+
+export interface AuthUserEnvelope {
+  user: AuthUser | null;
+}
+
+export interface MobileTokenExchangeRequest {
+  /** @minLength 1 */
+  code: string;
+  /** @minLength 1 */
+  code_verifier: string;
+  /** @minLength 1 */
+  redirect_uri: string;
+  /** @minLength 1 */
+  state: string;
+  /** @minLength 1 */
+  nonce?: string;
+}
+
+export interface MobileTokenExchangeSuccess {
+  token: string;
+}
+
+export const LogoutSuccessValue = {
+  success: true,
+} as const;
+export type LogoutSuccess = typeof LogoutSuccessValue;
+
+export interface ErrorEnvelope {
+  error: string;
+}
+
 export interface HealthProfileInput {
   age: number;
   height?: number;
@@ -35,7 +77,6 @@ export interface HealthProfile {
 }
 
 export interface SymptomInput {
-  /** List of symptom strings */
   symptoms: string[];
   additionalNotes?: string;
 }
@@ -168,3 +209,46 @@ export interface PostpartumStatus {
   weeksPostpartum?: number;
   recommendations: string[];
 }
+
+export type LabReportResultExtractedValuesItemStatus =
+  (typeof LabReportResultExtractedValuesItemStatus)[keyof typeof LabReportResultExtractedValuesItemStatus];
+
+export const LabReportResultExtractedValuesItemStatus = {
+  normal: "normal",
+  low: "low",
+  high: "high",
+  unknown: "unknown",
+} as const;
+
+export type LabReportResultExtractedValuesItem = {
+  marker: string;
+  value: string;
+  unit?: string;
+  status: LabReportResultExtractedValuesItemStatus;
+};
+
+export interface LabReportResult {
+  filename: string;
+  extractedValues: LabReportResultExtractedValuesItem[];
+  summary: string;
+  recommendations: string[];
+}
+
+/**
+ * Opaque session token — `Bearer <sid>`.
+ */
+export type AuthorizationSessionHeaderParameter = string;
+
+export type BeginBrowserLoginParams = {
+  returnTo?: string;
+};
+
+export type HandleBrowserLoginCallbackParams = {
+  code?: string;
+  state?: string;
+  iss?: string;
+};
+
+export type UploadLabReportBody = {
+  file: Blob;
+};

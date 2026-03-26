@@ -7,7 +7,6 @@
  */
 
 export interface SymptomInput {
-  /** List of symptom strings */
   symptoms: string[];
   additionalNotes?: string;
 }

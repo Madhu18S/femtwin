@@ -75,6 +75,7 @@
     "zod": "catalog:"
   },
   "dependencies": {
-    "react-circular-progressbar": "^2.2.0"
+    "react-circular-progressbar": "^2.2.0",
+    "@workspace/replit-auth-web": "workspace:*"
   }
 }
