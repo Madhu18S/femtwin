@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Exo+2:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: 'Exo 2', sans-serif;
+  --font-display: 'Chakra Petch', sans-serif;
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-status-healthy: hsl(var(--status-healthy));
+  --color-status-warning: hsl(var(--status-warning));
+  --color-status-risk: hsl(var(--status-risk));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+:root {
+  /* Sleek Dark Medical Sci-Fi Theme */
+  --background: 240 29% 3%;
+  --foreground: 0 0% 95%;
+  
+  --card: 240 25% 7%;
+  --card-foreground: 0 0% 95%;
+  
+  --popover: 240 25% 7%;
+  --popover-foreground: 0 0% 95%;
+  
+  /* Cyan / Teal */
+  --primary: 180 100% 40%;
+  --primary-foreground: 240 29% 3%;
+  
+  /* Deep Purple */
+  --secondary: 270 60% 30%;
+  --secondary-foreground: 0 0% 95%;
+  
+  --muted: 240 20% 15%;
+  --muted-foreground: 240 10% 65%;
+  
+  /* Magenta Accent */
+  --accent: 320 100% 50%;
+  --accent-foreground: 0 0% 95%;
+  
+  --destructive: 348 100% 55%;
+  --destructive-foreground: 0 0% 95%;
+
+  --border: 240 25% 15%;
+  --input: 240 25% 15%;
+  --ring: 180 100% 40%;
+  
+  --radius: 1rem;
+
+  /* Health Status Colors */
+  --status-healthy: 160 84% 39%;
+  --status-warning: 35 100% 55%;
+  --status-risk: 348 100% 55%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/30 selection:text-primary;
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(180, 255, 255, 0.03), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(200, 50, 255, 0.03), transparent 25%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-wide uppercase;
+  }
+}
+
+/* Custom Scrollbar for Sci-Fi Vibe */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-muted rounded-full border-2 border-background;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary/50;
+}
+
+/* Base styles for react-circular-progressbar to match theme */
+.CircularProgressbar-path {
+  stroke: hsl(var(--primary));
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.5s ease 0s;
+}
+.CircularProgressbar-trail {
+  stroke: hsl(var(--muted));
+  stroke-linecap: round;
+}
+.CircularProgressbar-text {
+  fill: hsl(var(--foreground));
+  font-family: var(--font-display);
+  font-weight: 700;
+  transform: translateY(4px);
+}

@@ -1,0 +1,196 @@
+Project Description
+
+FemTwin is an AI-powered digital twin platform for women's health that creates a real-time physiological simulation of the female body based on symptoms, health data, and medical history.
+
+Instead of simply tracking isolated metrics like menstrual cycles or pregnancy stages, FemTwin constructs a dynamic 3D model of a woman's body that visualizes the current state of critical systems such as:
+
+hormonal balance
+reproductive health
+thyroid function
+iron levels
+postpartum recovery
+
+Users input symptoms, upload lab reports, and track physiological changes. FemTwin analyzes these signals using predictive health models to estimate organ-level health risks and possible medical conditions.
+
+The results are presented through an interactive semi-transparent 3D anatomical model, where organs change color based on detected abnormalities, allowing users to intuitively understand what may be happening inside their body.
+
+Core Innovation
+
+Traditional women's health apps focus on tracking events (periods, ovulation, pregnancy milestones).
+
+FemTwin instead builds a computational digital twin of the female body that:
+
+• integrates multiple physiological systems
+• predicts potential conditions
+• visualizes organ-level health signals
+
+This approach transforms health tracking from passive logging into predictive health intelligence.
+
+Key Features
+1. Digital Female Body Twin
+
+A 3D rotating anatomical model of a female body with semi-transparent skin that reveals internal organs.
+
+Organs dynamically change color based on risk indicators:
+
+Color	Meaning
+Green	Healthy
+Yellow	Warning
+Red	High Risk
+
+Example:
+
+If symptoms suggest thyroid dysfunction, the thyroid gland glows yellow or red in the 3D model.
+
+2. Symptom Intelligence Engine
+
+Users enter symptoms such as:
+
+fatigue
+hair loss
+irregular periods
+mood changes
+pelvic pain
+
+FemTwin analyzes symptom combinations to detect patterns linked to common women's health conditions.
+
+Example output:
+
+Thyroid Risk: 72%
+Iron Deficiency Risk: 51%
+PCOS Risk: 44%
+3. Postpartum Health Monitoring
+
+FemTwin tracks physiological recovery after pregnancy.
+
+It analyzes:
+
+hormonal fluctuations
+thyroid stability
+iron levels
+mental health signals
+
+Outputs include:
+
+Postpartum Recovery Score
+Thyroid Stability Index
+Iron Deficiency Risk
+4. Thyroid Disorder Detection
+
+Thyroid disorders affect a large percentage of women, particularly during postpartum periods.
+
+FemTwin detects patterns related to:
+
+hypothyroidism
+postpartum thyroiditis
+metabolic disruption
+
+Example output:
+
+Thyroid Health Score: 58/100
+Probability of hypothyroidism: 64%
+Recommended test: TSH blood test
+5. Cervical Health Monitoring
+
+FemTwin evaluates indicators related to cervical health, including:
+
+abnormal bleeding
+pelvic pain
+HPV history
+
+Example output:
+
+Cervical Health Status: Healthy
+Recommended screening: Pap smear in 8 months
+6. Female Health Score
+
+A composite health score representing overall physiological stability.
+
+Example:
+
+Female Health Score: 74/100
+
+Breakdown:
+
+System	Score
+Hormonal Health	69
+Thyroid Health	58
+Reproductive Health	81
+Metabolic Health	72
+Mental Wellbeing	73
+System Architecture
+User
+ ↓
+Frontend (React + Three.js)
+ ↓
+API Layer (FastAPI)
+ ↓
+Health Risk Engine
+ ↓
+Database (PostgreSQL / Supabase)
+ ↓
+3D Digital Twin Visualization
+Technologies Used
+Frontend
+React.js
+Next.js
+Three.js
+React Three Fiber
+TailwindCSS
+Recharts
+Backend
+Python
+FastAPI
+Scikit-learn
+Pandas
+NumPy
+spaCy (symptom NLP)
+Database
+PostgreSQL
+Supabase
+Services
+Tesseract OCR (lab report extraction)
+OpenAI API (optional symptom interpretation)
+Expected Outputs
+
+FemTwin generates three types of outputs:
+
+1. Organ-Level Status
+
+Displayed on the 3D body.
+
+Example:
+
+Thyroid: High Risk
+Ovaries: Hormonal Imbalance
+Cervix: Healthy
+Iron Levels: Low
+2. Predicted Conditions
+
+Shown as condition cards.
+
+Example:
+
+Hypothyroidism – 67% probability
+Iron Deficiency Anemia – 52%
+PCOS – 44%
+Fatigue Syndrome – 31%
+3. Health Metrics Dashboard
+
+Includes:
+
+Female Health Score
+Thyroid Risk Index
+Hormonal Stability Index
+Postpartum Recovery Score
+Why FemTwin Matters
+
+Women's health is often treated in separate domains:
+
+reproductive health
+hormonal disorders
+metabolic health
+
+FemTwin integrates these systems into a single digital twin model, providing users with a holistic understanding of their health.
+
+This approach has the potential to shift women's healthcare toward early detection and preventive monitoring.

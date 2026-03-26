@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "FemTwin - Women's Health Digital Twin"
+version = "1.0.0"
+id = "artifacts/femtwin"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24292
+
+[services.development]
+run = "pnpm --filter @workspace/femtwin run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/femtwin", "run", "build" ]
+publicDir = "artifacts/femtwin/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24292"
+BASE_PATH = "/"

@@ -1,15 +1,20 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: FemTwin Women's Health Digital Twin API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: symptoms
+    description: Symptom analysis and risk assessment
+  - name: profile
+    description: User health profile management
+  - name: analysis
+    description: Health analysis and digital twin data
 paths:
   /healthz:
     get:
@@ -24,6 +29,110 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /profile:
+    get:
+      operationId: getProfile
+      tags: [profile]
+      summary: Get health profile
+      responses:
+        "200":
+          description: Health profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthProfile"
+    post:
+      operationId: createOrUpdateProfile
+      tags: [profile]
+      summary: Create or update health profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HealthProfileInput"
+      responses:
+        "200":
+          description: Updated profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthProfile"
+
+  /symptoms:
+    post:
+      operationId: analyzeSymptoms
+      tags: [symptoms]
+      summary: Analyze symptoms and return health risk assessment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SymptomInput"
+      responses:
+        "200":
+          description: Risk assessment result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RiskAssessment"
+
+  /twin:
+    get:
+      operationId: getDigitalTwin
+      tags: [analysis]
+      summary: Get digital twin organ status
+      responses:
+        "200":
+          description: Digital twin organ-level health data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DigitalTwin"
+
+  /health-score:
+    get:
+      operationId: getHealthScore
+      tags: [analysis]
+      summary: Get composite female health score
+      responses:
+        "200":
+          description: Female health score breakdown
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthScore"
+
+  /conditions:
+    get:
+      operationId: getPredictedConditions
+      tags: [analysis]
+      summary: Get predicted conditions list
+      responses:
+        "200":
+          description: List of predicted conditions with probabilities
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PredictedCondition"
+
+  /postpartum:
+    get:
+      operationId: getPostpartumStatus
+      tags: [analysis]
+      summary: Get postpartum recovery status
+      responses:
+        "200":
+          description: Postpartum health metrics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PostpartumStatus"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +143,223 @@ components:
       required:
         - status
 
+    HealthProfileInput:
+      type: object
+      properties:
+        age:
+          type: integer
+        height:
+          type: number
+        weight:
+          type: number
+        isPostpartum:
+          type: boolean
+        monthsPostpartum:
+          type: integer
+        hasHpvHistory:
+          type: boolean
+        lastPapSmear:
+          type: string
+        medicalHistory:
+          type: array
+          items:
+            type: string
+      required:
+        - age
+
+    HealthProfile:
+      type: object
+      properties:
+        id:
+          type: string
+        age:
+          type: integer
+        height:
+          type: number
+        weight:
+          type: number
+        isPostpartum:
+          type: boolean
+        monthsPostpartum:
+          type: integer
+        hasHpvHistory:
+          type: boolean
+        lastPapSmear:
+          type: string
+        medicalHistory:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required:
+        - id
+        - age
+
+    SymptomInput:
+      type: object
+      properties:
+        symptoms:
+          type: array
+          items:
+            type: string
+          description: List of symptom strings
+        additionalNotes:
+          type: string
+      required:
+        - symptoms
+
+    OrganStatus:
+      type: object
+      properties:
+        organ:
+          type: string
+        status:
+          type: string
+          enum: [healthy, warning, high_risk]
+        score:
+          type: integer
+          minimum: 0
+          maximum: 100
+        notes:
+          type: string
+      required:
+        - organ
+        - status
+        - score
+
+    RiskAssessment:
+      type: object
+      properties:
+        thyroidRisk:
+          type: number
+        ironDeficiencyRisk:
+          type: number
+        pcosRisk:
+          type: number
+        postpartumDepressionRisk:
+          type: number
+        hormonalImbalanceRisk:
+          type: number
+        organStatuses:
+          type: array
+          items:
+            $ref: "#/components/schemas/OrganStatus"
+        recommendations:
+          type: array
+          items:
+            type: string
+      required:
+        - thyroidRisk
+        - ironDeficiencyRisk
+        - pcosRisk
+        - organStatuses
+        - recommendations
+
+    DigitalTwin:
+      type: object
+      properties:
+        organs:
+          type: array
+          items:
+            $ref: "#/components/schemas/OrganStatus"
+        lastUpdated:
+          type: string
+      required:
+        - organs
+        - lastUpdated
+
+    HealthScore:
+      type: object
+      properties:
+        overall:
+          type: integer
+          minimum: 0
+          maximum: 100
+        hormonalHealth:
+          type: integer
+          minimum: 0
+          maximum: 100
+        thyroidHealth:
+          type: integer
+          minimum: 0
+          maximum: 100
+        reproductiveHealth:
+          type: integer
+          minimum: 0
+          maximum: 100
+        metabolicHealth:
+          type: integer
+          minimum: 0
+          maximum: 100
+        mentalWellbeing:
+          type: integer
+          minimum: 0
+          maximum: 100
+        cervicalHealth:
+          type: integer
+          minimum: 0
+          maximum: 100
+      required:
+        - overall
+        - hormonalHealth
+        - thyroidHealth
+        - reproductiveHealth
+        - metabolicHealth
+        - mentalWellbeing
+        - cervicalHealth
+
+    PredictedCondition:
+      type: object
+      properties:
+        name:
+          type: string
+        probability:
+          type: number
+          minimum: 0
+          maximum: 1
+        severity:
+          type: string
+          enum: [low, moderate, high]
+        recommendation:
+          type: string
+      required:
+        - name
+        - probability
+        - severity
+        - recommendation
+
+    PostpartumStatus:
+      type: object
+      properties:
+        recoveryScore:
+          type: integer
+          minimum: 0
+          maximum: 100
+        thyroidStabilityIndex:
+          type: integer
+          minimum: 0
+          maximum: 100
+        ironDeficiencyRisk:
+          type: number
+        hormonalBalance:
+          type: string
+          enum: [stable, fluctuating, unstable]
+        mentalHealthStatus:
+          type: string
+          enum: [good, moderate, concerning]
+        weeksPostpartum:
+          type: integer
+        recommendations:
+          type: array
+          items:
+            type: string
+      required:
+        - recoveryScore
+        - thyroidStabilityIndex
+        - ironDeficiencyRisk
+        - hormonalBalance
+        - mentalHealthStatus
+        - recommendations

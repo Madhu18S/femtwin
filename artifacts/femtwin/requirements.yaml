@@ -1,0 +1,15 @@
+packages:
+  "framer-motion": "For fluid, premium animations and the pulsing digital twin organs"
+  "clsx": "For conditional class merging"
+  "tailwind-merge": "For conditional class merging"
+  "lucide-react": "For crisp, modern iconography"
+  "react-circular-progressbar": "For the circular health score gauge"
+
+images:
+  - path: "artifacts/femtwin/public/images/sci-fi-medical-bg.png"
+    description: "Dark, sleek futuristic tech background, deep indigo and black with subtle glowing cyan and purple medical data grid lines or abstract DNA helices, out of focus."
+    aspect_ratio: "16:9"
+
+notes:
+  - "Assuming @workspace/api-client-react provides the generated orval hooks."
+  - "The UI will use an SVG-based interactive body map for the Digital Twin instead of heavy WebGL, ensuring reliability and aesthetic control."
