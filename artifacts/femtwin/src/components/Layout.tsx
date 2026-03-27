@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import { Activity, User, Stethoscope, Baby, Menu, X, ShieldAlert, Sparkles, FlaskConical, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
-import { useAuth } from "@workspace/replit-auth-web";
+import { useAuth } from "@/hooks/use-auth";
 
 const NAV_ITEMS = [
   { path: "/", label: "Dashboard", icon: Activity },

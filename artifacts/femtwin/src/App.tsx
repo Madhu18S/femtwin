@@ -12,7 +12,7 @@ import { AcneMapPage } from "@/pages/AcneMapPage";
 import { LabUploadPage } from "@/pages/LabUploadPage";
 import { LoginPage } from "@/pages/LoginPage";
 import NotFound from "@/pages/not-found";
-import { useAuth } from "@workspace/replit-auth-web";
+import { useAuth } from "@/hooks/use-auth";
 
 const queryClient = new QueryClient();
 

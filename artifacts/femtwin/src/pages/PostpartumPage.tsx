@@ -92,7 +92,7 @@ export function PostpartumPage() {
         </CardHeader>
         <CardContent>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {data.recommendations.map((rec, i) => (
+            {(data?.recommendations ?? []).map((rec, i) => (
               <li key={i} className="flex items-start gap-3 bg-white/5 p-4 rounded-xl">
                 <Info className="w-5 h-5 text-secondary shrink-0 mt-0.5" />
                 <span className="text-sm text-white/90 leading-relaxed">{rec}</span>

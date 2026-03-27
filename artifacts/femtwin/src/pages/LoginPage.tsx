@@ -1,9 +1,61 @@
-import { useAuth } from "@workspace/replit-auth-web";
+import { useAuth } from "@/hooks/use-auth";
+import { useEffect, useState } from "react";
+import { useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { Activity, Shield, Zap, Heart } from "lucide-react";
 
 export function LoginPage() {
-  const { login } = useAuth();
+  const {
+    loginWithGoogle,
+    loginWithPassword,
+    signUpWithPassword,
+    isAuthenticated,
+  } = useAuth();
+  const [, setLocation] = useLocation();
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [mode, setMode] = useState<"login" | "signup">("login");
+  const [error, setError] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      setLocation("/");
+    }
+  }, [isAuthenticated, setLocation]);
+
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setError(null);
+    setMessage(null);
+
+    if (!email || !password) {
+      setError("Please provide both email and password.");
+      return;
+    }
+
+    if (password.length < 6) {
+      setError("Password must be at least 6 characters.");
+      return;
+    }
+
+    try {
+      if (mode === "login") {
+        await loginWithPassword(email, password);
+        setMessage("Logged in successfully. Redirecting...");
+        setLocation("/");
+      } else {
+        await signUpWithPassword(email, password);
+        setMessage("Account created successfully. Please log in.");
+        setMode("login");
+        setPassword("");
+      }
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  };
+
 
   return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center relative overflow-hidden">
@@ -79,15 +131,57 @@ export function LoginPage() {
             </p>
           </div>
 
-          <motion.button
-            whileHover={{ scale: 1.02, boxShadow: "0 0 30px rgba(0,188,212,0.4)" }}
-            whileTap={{ scale: 0.98 }}
-            onClick={login}
-            className="w-full py-4 px-8 rounded-xl font-bold text-black text-lg tracking-wider transition-all"
-            style={{ background: "linear-gradient(135deg, #00bcd4, #0288d1)" }}
+          <form onSubmit={handleSubmit} className="w-full grid gap-3">
+            <input
+              aria-label="Email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              required
+              className="w-full px-4 py-3 rounded-lg border border-white/20 bg-white/10 text-white outline-none focus:border-cyan-300"
+            />
+            <input
+              aria-label="Password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Password"
+              required
+              className="w-full px-4 py-3 rounded-lg border border-white/20 bg-white/10 text-white outline-none focus:border-cyan-300"
+            />
+
+            <div className="flex items-center justify-between text-xs text-white/50">
+              <button
+                type="button"
+                onClick={() => setMode(mode === "login" ? "signup" : "login")}
+                className="underline"
+              >
+                {mode === "login" ? "Need an account? Sign up" : "Already have an account? Log in"}
+              </button>
+              <span>{mode === "login" ? "Login" : "Sign Up"}</span>
+            </div>
+
+            <button
+              type="submit"
+              className="w-full py-3 rounded-xl font-bold text-black text-lg tracking-wider transition-all"
+              style={{ background: "linear-gradient(135deg, #00bcd4, #0288d1)" }}
+            >
+              {mode === "login" ? "Log in" : "Create account"}
+            </button>
+          </form>
+
+          <button
+            type="button"
+            onClick={loginWithGoogle}
+            className="w-full py-3 rounded-xl font-bold text-black text-lg tracking-wider transition-all"
+            style={{ background: "linear-gradient(135deg, #ffeb3b, #f57c00)" }}
           >
-            Sign In / Create Account
-          </motion.button>
+            Continue with Google
+          </button>
+
+          {message && <p className="text-green-300 text-sm">{message}</p>}
+          {error && <p className="text-red-300 text-sm">{error}</p>}
 
           <p className="text-white/30 text-xs text-center">
             Your health data is stored securely and linked to your account only.

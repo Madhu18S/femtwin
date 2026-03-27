@@ -64,6 +64,22 @@ export async function authMiddleware(
 
   const sid = getSessionId(req);
   if (!sid) {
+    if (
+      process.env.NODE_ENV === "development" &&
+      process.env.DEV_USER &&
+      process.env.DEV_USER !== "null"
+    ) {
+      req.user = {
+        id: process.env.DEV_USER,
+        email: "dev@local",
+        firstName: "Dev",
+        lastName: "Local",
+        profileImageUrl: null,
+      };
+      next();
+      return;
+    }
+
     next();
     return;
   }
@@ -71,6 +87,23 @@ export async function authMiddleware(
   const session = await getSession(sid);
   if (!session?.user?.id) {
     await clearSession(res, sid);
+
+    if (
+      process.env.NODE_ENV === "development" &&
+      process.env.DEV_USER &&
+      process.env.DEV_USER !== "null"
+    ) {
+      req.user = {
+        id: process.env.DEV_USER,
+        email: "dev@local",
+        firstName: "Dev",
+        lastName: "Local",
+        profileImageUrl: null,
+      };
+      next();
+      return;
+    }
+
     next();
     return;
   }

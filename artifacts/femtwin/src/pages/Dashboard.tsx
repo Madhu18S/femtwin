@@ -6,10 +6,23 @@ import 'react-circular-progressbar/dist/styles.css';
 import { Shield, AlertTriangle, CheckCircle, Activity, ChevronRight } from "lucide-react";
 import { Link } from "wouter";
 
+type Condition = {
+  name: string;
+  severity: string;
+  probability: number;
+  recommendation: string;
+};
+
 export function Dashboard() {
   const { data: scoreData, isLoading: scoreLoading } = useGetHealthScore();
-  const { data: conditionsData, isLoading: condLoading } = useGetPredictedConditions();
+  const { data: conditionsResponse, isLoading: condLoading } = useGetPredictedConditions();
   const { data: twinData, isLoading: twinLoading } = useGetDigitalTwin();
+
+  // Safely extract array regardless of response shape, cast away 'never'
+  const raw = conditionsResponse as Condition[] | { conditions: Condition[] } | null | undefined;
+  const conditionsData: Condition[] = Array.isArray(raw)
+    ? raw
+    : (raw as { conditions: Condition[] } | null)?.conditions ?? [];
 
   if (scoreLoading || condLoading || twinLoading) {
     return (
@@ -87,10 +100,10 @@ export function Dashboard() {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
-            {!conditionsData?.length ? (
+            {!conditionsData.length ? (
               <p className="text-muted-foreground italic">No immediate risks detected.</p>
             ) : (
-              conditionsData.map((cond, i) => (
+              conditionsData.map((cond: Condition, i: number) => (
                 <div key={i} className="space-y-2">
                   <div className="flex justify-between text-sm">
                     <span className="font-medium text-white">{cond.name}</span>
@@ -127,7 +140,7 @@ export function Dashboard() {
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
-              {twinData?.organs.map((organ, i) => (
+              {(twinData?.organs ?? []).map((organ, i) => (
                 <div key={i} className="flex items-center justify-between p-3 rounded-lg bg-white/5 border border-white/5 hover:bg-white/10 transition-colors">
                   <div className="flex items-center gap-3">
                     {organ.status === 'healthy' && <CheckCircle className="w-5 h-5 text-status-healthy" />}
